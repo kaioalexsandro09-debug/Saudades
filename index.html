@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f8dce6">
+  <title>Para Maria, com carinho</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: Georgia, "Times New Roman", serif;
+      color: #563344;
+      background:
+        radial-gradient(circle at 15% 15%, rgba(255,255,255,.9), transparent 28%),
+        radial-gradient(circle at 85% 80%, rgba(255,255,255,.65), transparent 30%),
+        linear-gradient(145deg, #fce8ee, #f5d5e1 48%, #f9e9ed);
+      display: grid;
+      place-items: center;
+      padding: 22px 14px;
+      overflow-x: hidden;
+    }
+    .wrap { width: min(100%, 720px); }
+    .card {
+      position: relative;
+      background: rgba(255,255,255,.78);
+      border: 1px solid rgba(255,255,255,.9);
+      border-radius: 25px;
+      padding: clamp(22px, 5vw, 42px);
+      box-shadow: 0 18px 55px rgba(128, 65, 91, .14);
+      text-align: center;
+      backdrop-filter: blur(8px);
+    }
+    .tiny { color: #a56c83; letter-spacing: .18em; text-transform: uppercase; font: 11px Arial, sans-serif; }
+    h1 { font-size: clamp(2rem, 8vw, 3.3rem); line-height: 1.05; margin: 14px 0 12px; color: #9c5572; font-weight: 500; }
+    .subtitle { font: 15px/1.7 Arial, sans-serif; color: #80596a; max-width: 470px; margin: 0 auto 24px; }
+    button {
+      border: 0; border-radius: 999px; padding: 15px 25px;
+      background: #a95778; color: white; font: 600 15px Arial, sans-serif;
+      box-shadow: 0 8px 20px rgba(169,87,120,.24); cursor: pointer;
+    }
+    button:hover { background: #914766; }
+    .note { font: 12px/1.6 Arial, sans-serif; color: #9b7887; margin-top: 14px; }
+    #letter { display: none; text-align: left; margin-top: 28px; animation: appear .9s ease both; }
+    #letter h2 { text-align: center; color: #a95778; font-size: 1.8rem; font-weight: 500; margin: 5px 0 18px; }
+    #letter p { font-size: 17px; line-height: 1.85; margin: 0 0 16px; }
+    .player { margin: 20px auto 24px; width: min(100%, 460px); }
+    .player iframe { width: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: 14px; }
+    .closing { text-align: center; color: #a95778; font-size: 1.25rem; margin-top: 25px; }
+    .heart { color: #c66b8e; font-size: 22px; }
+    @keyframes appear { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; scroll-behavior: auto !important; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <div class="tiny">Uma mensagem feita com carinho</div>
+      <h1>Para você, Maria <span class="heart">♡</span></h1>
+      <p class="subtitle">Tem algumas coisas que eu queria que você soubesse. Preparei este cantinho com muito carinho para te dizer.</p>
+      <button id="startButton" type="button">▶ Começar a surpresa</button>
+      <p class="note">A música começa do início quando você apertar o botão. Depois, é só ler com calma. ♡</p>
+
+      <section id="letter" aria-live="polite">
+        <div class="player" id="player"></div>
+        <h2>Queria te dizer uma coisa...</h2>
+        <p>Maria, eu queria encontrar as palavras certas para explicar o quanto você foi e continua sendo importante para mim. Talvez eu não consiga expressar tudo perfeitamente, mas quero tentar.</p>
+        <p>Eu fui muito feliz ao seu lado. Guardo com carinho cada conversa, cada risada, cada momento e até as pequenas coisas que talvez parecessem simples, mas que fizeram diferença nos meus dias. São lembranças que têm um lugar especial em mim.</p>
+        <p>Sou eternamente grato por tudo o que você fez por mim, por ter estado presente, por ter me ouvido e por todos os momentos em que, mesmo sem perceber, você tornou meus dias melhores. Obrigado por ter sido uma pessoa tão especial na minha vida.</p>
+        <p>Eu sei que hoje existe uma distância entre nós, e sinto falta de como as coisas eram antes. Mas a distância não apaga o carinho, a consideração e a importância que você tem para mim. Eu não quero que a gente se afaste; gostaria muito que, mesmo com as mudanças e com a correria da vida, a nossa amizade continuasse tendo espaço.</p>
+        <p>Não estou te dizendo isso para te cobrar nada ou fazer você se sentir obrigada a alguma coisa. Só não queria deixar de falar o que sinto: eu te amo muito, Maria, e sou muito feliz por ter tido você na minha vida. Independentemente de como os dias sejam daqui para frente, vou continuar sendo grato por tudo que vivemos.</p>
+        <p class="closing">Obrigado por ser você. Você é muito especial para mim. <span class="heart">♡</span></p>
+      </section>
+    </section>
+  </main>
+
+  <script>
+    const startButton = document.getElementById('startButton');
+    const letter = document.getElementById('letter');
+    const player = document.getElementById('player');
+
+    startButton.addEventListener('click', () => {
+      startButton.disabled = true;
+      startButton.textContent = 'A mensagem é sua ♡';
+      letter.style.display = 'block';
+      player.innerHTML = `
+        <iframe
+          src="https://www.youtube-nocookie.com/embed/5MlIZo29lTs?autoplay=1&start=0&rel=0"
+          title="Me Chamando de Paixão — Jorge Ben Jor"
+          allow="autoplay; encrypted-media; picture-in-picture"
+          allowfullscreen>
+        </iframe>`;
+      letter.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  </script>
+</body>
+</html>
