@@ -1,0 +1,197 @@
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pra você, Maria ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  padding: 20px;
+  min-height: 100vh;
+  background: linear-gradient(145deg, #171719, #30282b, #111113);
+  color: #f4eee9;
+  font-family: Georgia, serif;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.card {
+  width: 100%;
+  max-width: 700px;
+  padding: 35px 25px;
+  background: #211e20;
+  border: 1px solid #65575a;
+  border-radius: 20px;
+  box-shadow: 0 15px 45px #0008;
+}
+
+.subtitle {
+  text-align: center;
+  color: #c7a6a0;
+  letter-spacing: 3px;
+  font-size: 11px;
+}
+
+h1 {
+  text-align: center;
+  font-size: 38px;
+  font-weight: normal;
+  margin: 25px 0;
+}
+
+.intro {
+  text-align: center;
+  color: #c7bfc0;
+  line-height: 1.8;
+}
+
+button {
+  display: block;
+  margin: 30px auto;
+  padding: 15px 28px;
+  border: 1px solid #c7a6a0;
+  border-radius: 30px;
+  background: transparent;
+  color: white;
+  font-size: 15px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #42363a;
+}
+
+#mensagem {
+  display: none;
+  animation: aparecer 1s ease;
+}
+
+.player {
+  margin: 25px auto;
+  max-width: 450px;
+}
+
+.player iframe {
+  width: 100%;
+  height: 152px;
+  border: none;
+  border-radius: 12px;
+}
+
+h2 {
+  text-align: center;
+  color: #c7a6a0;
+  font-weight: normal;
+  margin: 30px 0;
+}
+
+p.texto {
+  font-size: 17px;
+  line-height: 1.9;
+  color: #e7dfda;
+  margin-bottom: 20px;
+}
+
+.final {
+  text-align: center;
+  color: #c7a6a0;
+  font-size: 20px;
+  margin-top: 35px;
+}
+
+@keyframes aparecer {
+  from {
+    opacity: 0;
+    transform: translateY(15px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="card">
+
+<div class="subtitle">
+UMA LEMBRANÇA, COM CARINHO
+</div>
+
+<h1>Pra você, Maria ♡</h1>
+
+<p class="intro">
+Tem coisas que o tempo e a distância não apagam.
+Fiz esse cantinho pra te falar algumas delas.
+</p>
+
+<button onclick="abrirMensagem()">
+▶ Começar
+</button>
+
+<div id="mensagem">
+
+<div class="player" id="player">
+<!-- O player do Spotify será inserido aqui -->
+</div>
+
+<h2>Queria te falar umas coisas...</h2>
+
+<p class="texto">
+Maria, tlgd q às vezes é difícil colocar em palavras o quanto alguém é importante pra gente? Pois é... eu queria tentar, pq não queria deixar essas coisas guardadas.
+</p>
+
+<p class="texto">
+Eu fui muito feliz ao seu lado. Guardo com muito carinho nossas conversas, nossas risadas e até os momentos mais simples. Talvez pra vc algumas coisas tenham sido normais, mas pra mim fizeram diferença de verdade e deixaram lembranças q vou levar comigo.
+</p>
+
+<p class="texto">
+Sou eternamente grato por td q vc fez por mim, por cada vez q me ouviu, pela companhia e por ter deixado meus dias melhores. Obg por ter sido alguém tão especial na minha vida.
+</p>
+
+<p class="texto">
+Eu sei q a gente tá distante agora e sinto falta de quando era mais perto. Mas queria q vc soubesse q essa distância não apagou o carinho q tenho por vc.
+</p>
+
+<p class="texto">
+Eu não quero me afastar de vc, nem perder essa amizade q significa tanto pra mim. Queria q a gente continuasse se fazendo presente, mesmo q as coisas estejam diferentes.
+</p>
+
+<p class="texto">
+Não tô falando isso pra te cobrar nada, tá? Só quero ser sincero e mostrar o quanto vc é importante pra mim.
+</p>
+
+<p class="texto">
+Eu te amo muito e sou feliz por ter vivido tantos momentos ao seu lado. Independente do q aconteça, vou continuar sendo grato por td.
+</p>
+
+<p class="final">
+Obg por fazer parte da minha história. ♡
+</p>
+
+</div>
+</div>
+
+<script>
+function abrirMensagem() {
+  document.getElementById("mensagem").style.display = "block";
+
+  document.querySelector("button").style.display = "none";
+
+  document.getElementById("mensagem")
+    .scrollIntoView({ behavior: "smooth" });
+}
+</script>
+
+</body>
+</html>
